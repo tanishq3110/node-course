@@ -1,0 +1,44 @@
+[
+    {
+        "id": "1",
+        "homename": "mann",
+        "price": "1500",
+        "location": "delhi",
+        "photoUrl": "/image/house_1.png"
+    },
+    {
+        "id": "2",
+        "homename": "mannat",
+        "price": "1500",
+        "location": "delhi",
+        "photoUrl": "/image/house_2.png"
+    },
+    {
+        "id": "3",
+        "homename": "tanishq",
+        "price": "1500",
+        "location": "delhi",
+        "photoUrl": "/image/house_3.png"
+    },
+    {
+        "id": "4",
+        "homename": "tanis",
+        "price": "1500",
+        "location": "delhi",
+        "photoUrl": "/image/house_4.png"
+    },
+    {
+        "homename": "danish",
+        "price": "1500",
+        "location": "delhi",
+        "photoUrl": "/image/house_5.png",
+        "id": "0.7723407143856085"
+    },
+    {
+        "homename": "aloo",
+        "price": "1452",
+        "location": "USA",
+        "photoUrl": "/image/house_7.png",
+        "id": "0.5192376282296209"
+    }
+]

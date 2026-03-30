@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/output.css">
+    <title><%= pageTitle %></title>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md p-4 flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-blue-600">
+            <a href="/">Airbnb</a>
+        </h1>
+        <nav class="flex gap-4">
+            <a href="/host/add-home" class="<%= currentPage === 'addHome' ? 'text-blue-600 font-bold' : 'text-gray-600 hover:text-blue-600 font-medium' %> transition duration-300">Add Home</a>
+            <a href="/favourites" class="<%= currentPage === 'favourites' ? 'text-pink-600 font-bold' : 'text-gray-600 hover:text-pink-600 font-medium' %> transition duration-300">💖 Favourites</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex flex-1 items-center justify-start flex-col gap-6 py-10">
+        
+        <h2 class="text-4xl font-bold text-gray-800 text-center mb-6">
+            Your Favorite Homes
+        </h2>
+
+        <% if (homes.length > 0) { %>
+        <div class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
+            <% homes.forEach(function(home) { %>
+            <div class="group bg-white rounded-2xl shadow-lg overflow-hidden transition transform hover:-translate-y-1 hover:shadow-2xl relative">
+                <form action="/favourite/remove" method="POST" class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <input type="hidden" name="homeId" value="<%= home.id %>">
+                    <button type="submit" data-btn-id="<%= home.id %>" class="color-thief-btn bg-transparent border-2 border-gray-400 text-gray-400 hover:scale-110 w-8 h-8 flex items-center justify-center rounded-full transition-all duration-300 ease-out font-bold">
+                        ✕
+                    </button>
+                </form>
+                <img src="<%= home.photoUrl %>" data-img-id="<%= home.id %>" alt="<%= home.homename %>" class="color-thief-img w-full h-56 object-cover" crossorigin="anonymous">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2 truncate"><%= home.homename %></h3>
+                    <p class="text-gray-600 mb-1 truncate"><span class="font-semibold text-gray-800">Location:</span> <%= home.location %></p>
+                    <p class="text-indigo-600 font-bold text-lg"><span class="text-gray-800 text-sm font-semibold">Price:</span> $<%= home.price %> <span class="text-sm font-normal text-gray-500">/ night</span></p>
+                    <div class="flex gap-2 mt-4">
+                        <a href="/homes/<%= home.id %>" class="flex-1 text-center border border-indigo-600 text-indigo-600 hover:bg-indigo-50 font-bold py-2 px-4 rounded-lg transition duration-300">
+                            Details
+                        </a>
+                        <button class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <% }); %>
+        </div>
+        <% } else { %>
+            <div class="bg-white p-8 rounded-2xl shadow-md text-center">
+                <p class="text-gray-600 text-lg mb-4">You have not favorited any homes yet.</p>
+                <a href="/" class="inline-block bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium transition duration-300">
+                    Browse Homes
+                </a>
+            </div>
+        <% } %>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.0/color-thief.umd.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const colorThief = new ColorThief();
+            const images = document.querySelectorAll('.color-thief-img');
+            const styleSheet = document.createElement('style');
+            document.head.appendChild(styleSheet);
+
+            images.forEach(img => {
+                // Ensure image isn't entirely loaded yet before binding listener
+                if (img.complete) {
+                    applyColor(img);
+                } else {
+                    img.addEventListener('load', () => applyColor(img));
+                }
+            });
+
+            function applyColor(img) {
+                try {
+                    const id = img.getAttribute('data-img-id');
+                    const btn = document.querySelector(`.color-thief-btn[data-btn-id="${id}"]`);
+                    
+                    if (btn) {
+                        const color = colorThief.getColor(img);
+                        const rgb = `rgb(${color[0]}, ${color[1]}, ${color[2]})`;
+                        const rgba = `rgba(${color[0]}, ${color[1]}, ${color[2]}, 0.5)`;
+                        
+                        btn.style.borderColor = rgb;
+                        btn.style.color = rgb;
+                        
+                        // Dynamically inject a hover rule specific to this button ID
+                        const hoverRule = `
+                            .color-thief-btn[data-btn-id="${id}"]:hover {
+                                background-color: ${rgb} !important;
+                                color: white !important;
+                                box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px ${rgba} !important;
+                            }
+                        `;
+                        styleSheet.sheet.insertRule(hoverRule, styleSheet.sheet.cssRules.length);
+                    }
+                } catch(e) {
+                    console.log("ColorThief failed to extract color:", e);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

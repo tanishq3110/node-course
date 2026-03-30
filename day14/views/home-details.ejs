@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/output.css">
+    <title><%= pageTitle %></title>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md p-4 flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-blue-600">
+            <a href="/">Airbnb</a>
+        </h1>
+        <nav class="flex gap-4 items-center">
+            <a href="/" class="<%= currentPage === 'home' ? 'text-blue-600 font-bold' : 'text-gray-600 hover:text-blue-600 font-medium' %> transition duration-300">Homes</a>
+            <a href="/favourites" class="<%= currentPage === 'favourites' ? 'text-pink-600 font-bold' : 'text-gray-600 hover:text-pink-600 font-medium' %> transition duration-300">💖 Favourites</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex items-center justify-center p-6">
+        <div class="bg-white p-8 rounded-2xl shadow-lg max-w-2xl w-full">
+            <img src="<%= home.photoUrl %>" alt="<%= home.homename %>" class="w-full h-80 object-cover rounded-xl mb-6">
+            
+            <h2 class="text-3xl font-bold text-gray-800 mb-4"><%= home.homename %></h2>
+            
+            <div class="space-y-4">
+                <p class="text-gray-600 text-lg">
+                    <span class="font-semibold text-gray-800">Location:</span> <%= home.location %>
+                </p>
+                <p class="text-indigo-600 font-bold text-2xl">
+                    <span class="text-gray-800 text-lg font-semibold">Price:</span> $<%= home.price %> <span class="text-lg font-normal text-gray-500">/ night</span>
+                </p>
+            </div>
+
+            <div class="mt-8 flex gap-4">
+                <button class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300 text-lg">
+                    Book Now
+                </button>
+                <form action="/favourite" method="POST" class="flex-1">
+                    <input type="hidden" name="homeId" value="<%= home.id %>">
+                    <button type="submit" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-4 rounded-lg transition duration-300 text-lg flex justify-center items-center gap-2">
+                        <span>💖</span> Add to Favourites
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
